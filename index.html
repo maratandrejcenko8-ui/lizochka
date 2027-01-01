@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Лизочке</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--b:#800020;--bs:#f6e9ec;--t:#33141b;--s:"Cormorant Garamond",Georgia,serif;--h:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--t);font:400 17px/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden;overflow-anchor:none}
+body.lock{overflow:hidden}
+img,video{display:block;max-width:100%}
+section{max-width:1040px;margin:0 auto;padding:80px 20px}
+h1,h2,h3{font-family:var(--s);color:var(--b);font-weight:600;line-height:1.1;text-align:center}
+h2{font-size:clamp(34px,6vw,56px);margin-bottom:10px}
+h3{font-size:clamp(24px,3.6vw,32px);margin-bottom:8px}
+.sub{font-family:var(--h);font-size:24px;color:var(--b);text-align:center;margin-bottom:40px}
+#gate{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .8s}
+#gate.off{opacity:0;pointer-events:none}
+#gate .big{font-size:84px;color:var(--b);animation:beat 1.6s ease-in-out infinite;line-height:1}
+button{font:600 16px Nunito,sans-serif;background:var(--b);color:#fff;border:0;border-radius:99px;padding:15px 34px;cursor:pointer}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero h1{font-size:clamp(68px,16vw,170px);font-style:italic;font-weight:500}
+.hero p{font-family:var(--h);font-size:clamp(26px,5vw,34px);color:var(--b)}
+.count{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.count div{min-width:96px;border:1px solid var(--b);border-radius:18px;padding:12px 14px}
+.count b{display:block;font:600 40px/1 var(--s);color:var(--b)}
+.count span{font-size:13px}
+.down{margin-top:44px;font-size:30px;color:var(--b);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(9px)}}
+.letter{max-width:660px;text-align:center;font:500 clamp(22px,3.4vw,28px)/1.5 var(--s)}
+.letter p{margin-bottom:22px}
+.path{position:relative}
+.path:before{content:"";position:absolute;left:50%;top:230px;bottom:80px;width:2px;background:var(--bs)}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;padding:26px 0 40px}
+.step .dot{color:var(--b);font-size:28px;background:#fff;padding:6px}
+.step .date{font-family:var(--h);font-size:26px;color:var(--b)}
+.step p{max-width:460px;margin-bottom:22px}
+.phone{width:min(320px,82vw);border-radius:30px;border:8px solid var(--b);overflow:hidden}
+.circle{width:min(400px,84vw);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--b);position:relative;cursor:pointer}
+.circle video{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;align-items:start}
+.pol{background:#fff;padding:10px 10px 14px;border-radius:10px;box-shadow:0 10px 34px rgba(128,0,32,.14);transition:transform .5s}
+.pol:nth-child(odd){transform:rotate(-1.4deg)}.pol:nth-child(even){transform:rotate(1.4deg)}
+.pol:hover{transform:none}
+.pol img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.pol.wide img{aspect-ratio:4/3}
+.pol figcaption{font-family:var(--h);font-size:23px;color:var(--b);text-align:center;margin-top:8px;line-height:1.2}
+.vid{position:relative;cursor:pointer}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:var(--bs)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(128,0,32,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;pointer-events:none;transition:opacity .3s}
+.playing .play{opacity:0}
+.mt{margin-top:34px}
+.reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;counter-reset:r;list-style:none}
+.reasons li{border:1px solid #ead3d8;border-radius:16px;padding:16px 18px;transition:background .3s,color .3s}
+.reasons li:before{counter-increment:r;content:counter(r) " ♥";display:block;font:600 24px var(--s);color:var(--b)}
+.reasons li:hover{background:var(--b);color:#fff}.reasons li:hover:before{color:#fff}
+.end{text-align:center;padding-bottom:130px}
+.end .big{font-size:70px;color:var(--b);display:inline-block;animation:beat 1.6s ease-in-out infinite}
+.rv{opacity:0;translate:0 36px;transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),transform .5s}
+.rv.in{opacity:1;translate:0 0}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;color:var(--b);opacity:.22;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-112vh) rotate(30deg)}}
+@media(max-width:700px){section{padding:60px 16px}.path:before{display:none}.reasons{grid-template-columns:1fr 1fr;gap:8px}.reasons li{padding:12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0}.fl{display:none}}
+.hold{position:relative;width:170px;height:170px;border-radius:50%;padding:0;background:conic-gradient(var(--b) calc(var(--p,0)*1%),var(--bs) 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold span{position:absolute;inset:8px;border-radius:50%;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center;font-size:76px;animation:beat 1.6s ease-in-out infinite}
+.box{max-width:520px;margin:0 auto;text-align:center}
+.env{position:relative;width:min(380px,86vw);height:240px;margin:0 auto;border:0;border-radius:12px;padding:0;background:linear-gradient(160deg,#fbf1f3,#f0dade);box-shadow:0 18px 44px rgba(128,0,32,.18);display:block;overflow:hidden}
+.env:before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#ead0d6;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env i{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font:normal 32px var(--s)}
+.paper{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s ease}.paper>div{overflow:hidden}.paper.on{grid-template-rows:1fr}
+.paper .in2{margin-top:24px;padding:30px 24px;border-radius:10px;background:repeating-linear-gradient(#fff 0 33px,#f1dde1 33px 34px);box-shadow:0 10px 34px rgba(128,0,32,.14);font:500 25px/34px var(--h)}
+.paper .in2 p{margin-bottom:34px}
+.slider{position:relative;width:min(420px,100%);margin:0 auto;aspect-ratio:3/4;border-radius:16px;overflow:hidden}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slider .top{filter:blur(18px) saturate(.6);clip-path:inset(0 0 0 var(--x,0%))}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.slider b{position:absolute;top:0;bottom:0;left:var(--x,0%);width:3px;background:var(--b);pointer-events:none}
+.slider b:after{content:"♥";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center}
+.jar{position:relative;width:180px;height:220px;margin:0 auto 22px;border:3px solid var(--b);border-radius:30px 30px 46px 46px;background:linear-gradient(110deg,#fff,#fbf0f2);padding:0;display:block;color:var(--b);font-size:30px;line-height:1.5}
+.jar:before{content:"";position:absolute;left:28px;right:28px;top:-24px;height:22px;background:var(--b);border-radius:7px}
+.jar.shake{animation:shake .6s}
+@keyframes shake{25%{rotate:-7deg}55%{rotate:6deg}80%{rotate:-3deg}}
+.note{min-height:90px;font:700 30px/1.25 var(--h);color:var(--b);transition:opacity .4s}
+.post{max-width:430px;margin:0 auto;border:1px solid #ead3d8;border-radius:16px;overflow:hidden}
+.post header{display:flex;gap:10px;align-items:center;padding:12px 14px;font-weight:600}
+.post header i{width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+.post img{width:100%;aspect-ratio:1;object-fit:cover}
+.post div{padding:10px 14px 16px}
+.like{background:none;color:var(--b);padding:0;font-size:30px;border-radius:0;line-height:1}
+.map{position:relative;max-width:620px;height:340px;margin:0 auto;border-radius:18px;background:repeating-linear-gradient(0deg,transparent 0 56px,#f4e4e7 56px 60px),repeating-linear-gradient(90deg,transparent 0 76px,#f4e4e7 76px 80px),#fdf8f9;border:1px solid #ead3d8}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;padding:0;border-radius:50% 50% 50% 4px;border:3px solid #fff;box-shadow:0 6px 14px rgba(128,0,32,.3)}
+.cloud{position:relative;width:min(560px,100%);aspect-ratio:1/.9;margin:0 auto;clip-path:url(#hc);background:var(--b);color:#f3cfd7;overflow:hidden;font:600 15px/1.9 var(--s);text-align:center;word-spacing:6px}
+.cloud strong{position:absolute;left:0;right:0;top:34%;color:#fff;font:italic 500 clamp(36px,9vw,66px)/1 var(--s);text-shadow:0 0 18px var(--b),0 0 18px var(--b)}
+.night{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(#2a0010,#800020);color:#fff;text-align:center;min-height:420px;display:flex;align-items:center;justify-content:center;font:italic 500 clamp(28px,5vw,44px)/1.3 var(--s);padding:30px}
+.night i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.chat{max-width:440px;margin:0 auto;border:1px solid #ead3d8;border-radius:20px;overflow:hidden}
+.chat header{background:var(--b);color:#fff;padding:14px 18px;font-weight:600}
+.chat ul{list-style:none;padding:18px 14px;min-height:380px;display:flex;flex-direction:column;gap:10px;background:#fdf8f9}
+.chat li{align-self:flex-start;max-width:85%;background:#fff;border:1px solid #ead3d8;border-radius:18px 18px 18px 4px;padding:10px 15px;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;translate:0 14px}}
+#who{display:flex;flex-direction:column;gap:14px;width:min(340px,100%)}
+#who label{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:600;font-size:14px;color:var(--b)}
+#who input{height:50px;width:100%;border:1px solid #ead3d8;border-radius:16px;padding:0 16px;font:400 16px Nunito,sans-serif;color:var(--t);background:#fff}
+#who input:focus{outline:2px solid var(--b);outline-offset:1px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="lock">
+<div id="gate">
+  <div class="big">♥</div>
+  <h2>Подтверди личность</h2>
+  <form id="who">
+    <label>Любимый футболист<input type="text" required autocomplete="off"></label>
+    <label>Любимый цвет<input type="text" required autocomplete="off"></label>
+    <label>Дата рождения<input type="date" required></label>
+    <button type="submit">Проверить</button>
+  </form>
+  <p class="note" id="ok" role="status" hidden>Всё правильно, красотка ♥</p>
+</div>
+
+<section class="hero">
+  <p>самой милой и не такой, как все</p>
+  <h1>Лизочка</h1>
+  <p>вместе с 30.10.2026</p>
+  <div class="count"><div><b id="cm">0</b><span>месяцев</span></div><div><b id="cd">0</b><span>дней</span></div><div><b id="ct">0</b><span>всего дней</span></div></div>
+  <div class="down">♥</div>
+</section>
+
+<section class="box rv">
+  <h2>Тебе письмо</h2><p class="sub">сломай печать</p>
+  <button class="env" id="env" type="button" aria-label="Открыть письмо"><i>Л</i></button>
+  <div class="paper" id="paper"><div><div class="in2">
+  <p>Лиза, 30 декабря нам исполнилось два месяца. Я хотел подарить тебе не просто сообщение, а целое место, где есть мы.</p>
+  <p>Ты милая, внимательная и совсем не такая, как все. С тобой даже обычный бургер, примерочная и холодная улица становятся тем, что хочется сохранить.</p>
+  <p>Спасибо, что ты есть. Я тебя люблю.</p>
+<p style="text-align:right;margin:0">твой Марат</p></div></div></div>
+</section>
+
+<section class="path">
+  <h2>Наш путь</h2>
+  <p class="sub">с чего всё началось</p>
+  <div class="step rv">
+    <div class="dot">♥</div><div class="date">11 мая 2026</div><h3>Переписка с Тимохой</h3>
+    <p>Тогда это был просто сон, о котором я написал другу.</p>
+    <div class="phone"><img src="img/p10.jpg" alt="Скриншот переписки с Тимохой"></div>
+  </div>
+  <div class="step rv">
+    <div class="dot">♥</div><h3>Первые соревнования</h3>
+    <p>Тот самый длинный кружок. Нажми на него, чтобы включить или остановить.</p>
+    <div class="circle vid"><video poster="img/s2.jpg" src="video/v2.mp4" playsinline preload="metadata"></video><div class="play">▶</div></div>
+  </div>
+  <div class="step rv">
+    <div class="dot">♥</div><div class="date">30.10.2026</div><h3>Начались мы</h3>
+    <p>Дата, которую я теперь буду отмечать.</p>
+  </div>
+  <div class="step rv">
+    <div class="dot">♥</div><div class="date">30.12.2026</div><h3>Два месяца</h3>
+    <p>И это только начало.</p>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>Наша карта</h2><p class="sub">нажми на булавку</p>
+  <div class="map">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M15 75 L38 30 L64 62 L85 24" fill="none" stroke="#800020" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg>
+    <button class="pin" type="button" style="left:15%;top:75%" data-t="11 мая 2026: переписка с Тимохой">1</button>
+    <button class="pin" type="button" style="left:38%;top:30%" data-t="Первые соревнования">2</button>
+    <button class="pin" type="button" style="left:64%;top:62%" data-t="30.10.2026: начались мы">3</button>
+    <button class="pin" type="button" style="left:85%;top:24%" data-t="30.12.2026: два месяца вместе">4</button>
+  </div>
+  <p class="note" id="pinText" style="text-align:center;margin-top:18px"></p>
+</section>
+
+<section class="box rv">
+  <h2>Проведи пальцем</h2><p class="sub">слева направо, и фото прояснится</p>
+  <div class="slider" id="slider"><img src="img/p12.jpg" alt="Мы вдвоём"><img class="top" src="img/p12.jpg" alt=""><b></b><input type="range" min="0" max="100" value="0" aria-label="Прояснить фото"></div>
+</section>
+
+<section class="box rv">
+  <h2>Банка записок</h2><p class="sub">достань записку</p>
+  <button class="jar" id="jar" type="button" aria-label="Достать записку">♥ ♥ ♥<br>♥ ♥ ♥ ♥<br>♥ ♥ ♥</button>
+  <p class="note" id="note"></p>
+</section>
+
+<section>
+  <h2>Мы</h2><p class="sub">мои любимые кадры вдвоём</p>
+  <div class="grid">
+    <figure class="pol rv"><img loading="lazy" src="img/p13.jpg" alt="Мы у гирлянд"><figcaption>замёрзли, но вместе</figcaption></figure>
+    <figure class="pol rv"><img loading="lazy" src="img/p12.jpg" alt="Мы в примерочной"><figcaption>самая стильная пара</figcaption></figure>
+    <figure class="pol rv"><div class="vid"><video poster="img/s3.jpg" src="video/v3.mp4" playsinline preload="metadata"></video><div class="play">▶</div></div><figcaption>наш показ мод</figcaption></figure>
+    <figure class="pol rv"><img loading="lazy" src="img/p6.jpg" alt="Мы в зеркале"><figcaption>ты, я и зеркало</figcaption></figure>
+  </div>
+  <div class="grid mt">
+    <figure class="pol wide rv"><img loading="lazy" src="img/p1.jpg" alt="Мы вечером"><figcaption>вечерние прогулки</figcaption></figure>
+    <figure class="pol wide rv"><img loading="lazy" src="img/p7.jpg" alt="Мы вечером на улице"><figcaption>рядом с тобой тепло</figcaption></figure>
+    <figure class="pol wide rv"><img loading="lazy" src="img/p4.jpg" alt="Мы крупным планом"><figcaption>эти глаза</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Ты</h2><p class="sub">на тебя можно смотреть бесконечно</p>
+  <div class="grid">
+    <figure class="pol rv"><img loading="lazy" src="img/p0.jpg" alt="Лиза"><figcaption>мой любимый взгляд</figcaption></figure>
+    <figure class="pol rv"><div class="vid"><video poster="img/s0.jpg" src="video/v0.mp4" playsinline preload="metadata"></video><div class="play">▶</div></div><figcaption>тише, спит принцесса</figcaption></figure>
+    <figure class="pol rv"><img loading="lazy" src="img/p11.jpg" alt="Лиза с бургером"><figcaption>счастье есть</figcaption></figure>
+    <figure class="pol rv"><img loading="lazy" src="img/p3.jpg" alt="Лиза в зале"><figcaption>единственная фотка из зала</figcaption></figure>
+  </div>
+  <div class="step rv"><div class="circle vid"><video poster="img/s1.jpg" src="video/v1.mp4" playsinline preload="metadata"></video><div class="play">▶</div></div></div>
+  <div class="grid">
+    <figure class="pol wide rv"><img loading="lazy" src="img/p8.jpg" alt="Лиза улыбается"><figcaption>вот за эту мордашку</figcaption></figure>
+    <figure class="pol wide rv"><img loading="lazy" src="img/p9.jpg" alt="Лиза в капюшоне на снегу"><figcaption>мой снежный человечек</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Наши мелочи</h2><p class="sub">из них всё и складывается</p>
+  <div class="grid">
+    <figure class="pol rv"><div class="vid"><video poster="img/s4.jpg" src="video/v4.mp4" playsinline preload="metadata"></video><div class="play">▶</div></div><figcaption>главная распаковка года</figcaption></figure>
+    <figure class="pol rv"><img loading="lazy" src="img/p2.jpg" alt="Мы на рекламном стенде"><figcaption>нас уже берут в рекламу</figcaption></figure>
+    <figure class="pol rv"><img loading="lazy" src="img/p5.jpg" alt="Бутылка воды с футболистом"><figcaption>даже вода запомнилась</figcaption></figure>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="post">
+    <header><i>♥</i>Марат и Лиза</header>
+    <img loading="lazy" src="img/p13.jpg" alt="Мы у гирлянд">
+    <div><button class="like" id="like" type="button" aria-label="Нравится">♡</button><p><b>Марат и Лиза</b> вечная любовь</p></div>
+  </div>
+</section>
+
+<section class="rv">
+  <svg width="0" height="0" aria-hidden="true"><clipPath id="hc" clipPathUnits="objectBoundingBox"><path d="M.5 .99C.2 .77 0 .56 0 .31C0 .13 .13 0 .28 0C.38 0 .46 .06 .5 .15C.54 .06 .62 0 .72 0C.87 0 1 .13 1 .31C1 .56 .8 .77 .5 .99Z"/></clipPath></svg>
+  <div class="cloud" id="cloud"><strong>Я тебя<br>люблю</strong></div>
+</section>
+
+<section class="rv"><div class="night" id="night">В любой из вселенных<br>только ты</div></section>
+
+<section class="rv">
+  <div class="chat"><header>♥ Марат</header><ul id="chat"></ul></div>
+</section>
+
+<section>
+  <h2>100 причин тебя любить</h2><p class="sub">и это я ещё сдерживался</p>
+  <ol class="reasons" id="reasons"></ol>
+</section>
+
+<section class="end rv">
+  <div class="big">♥</div>
+  <h2>Я тебя люблю, Лизочка</h2>
+  <p class="sub">с 30.10.2026 и дальше</p>
+  <button id="hug" type="button">Обнять</button>
+</section>
+
+<script>
+var R=`Твоя улыбка
+Твои глаза
+Как ты смотришь на меня
+Твой смех
+Твой голос
+Твои длинные волосы
+Как они вьются
+Как ты поправляешь волосы
+Как ты мило спишь
+Твой носик
+Твои щёчки
+Твои реснички
+Твои тёплые руки
+Как ты обнимаешь
+Как ты рядом молчишь
+Как ты со мной говоришь
+Твоя нежность
+Твоя внимательность
+Твоя доброта
+Твоя искренность
+Ты не такая, как все
+Ты настоящая
+С тобой можно быть собой
+С тобой спокойно
+С тобой не бывает скучно
+Ты умеешь поддержать
+Ты умеешь выслушать
+Ты замечаешь мелочи
+Ты веришь в меня
+Рядом с тобой хочется быть лучше
+Твоё чувство юмора
+Твои шутки
+Как ты дуешься
+Как ты перестаёшь дуться
+Как ты кривляешься на камеру
+Твои смешные рожицы
+Как ты радуешься вкусной еде
+Как ты открываешь бургер
+Как тебе идут капюшоны
+Как тебе идёт всё
+Твой стиль
+Наши походы по примерочным
+Наши фото в зеркале
+Наши прогулки
+Наши вечера
+Наши разговоры ни о чём
+Наши разговоры обо всём
+Ты в моём телефоне
+Ты в моей голове
+Ты в моих планах
+Твоя забота
+Как ты улыбаешься глазами
+Как приятно получать от тебя сообщения
+Как я жду встречи с тобой
+Как не хочется прощаться
+Твоя смелость
+Твоя лёгкость
+Твоя мягкость
+Твой характер
+Даже твоё упрямство
+Даже твоя вредность
+Твоя честность
+Ты красивая без стараний
+Ты красивая сонная
+Ты красивая замёрзшая
+Ты красивая растрёпанная
+Ты красивая всегда
+Как ты морщишь нос
+Как ты прячешь улыбку
+Как ты смущаешься
+Твоя мимика
+Твои привычки
+Твои странности
+Они у нас подходят друг другу
+Ты делаешь обычный день особенным
+Ты делаешь зиму тёплой
+Ты делаешь меня счастливым
+С тобой хочется смеяться
+С тобой хочется мечтать
+С тобой хочется гулять до ночи
+С тобой хочется фотографироваться
+С тобой не страшно быть смешным
+Ты мой уют
+Ты моя радость
+Ты моё вдохновение
+Ты мой лучший собеседник
+Ты моя поддержка
+Ты моя девочка
+Ты моя принцесса
+Ты моё «хочу ещё»
+За каждый наш день
+За эти два месяца
+За каждое «мы»
+За то, что выбрала меня
+За то, что ты есть
+За то, какая ты со мной
+За то, каким я становлюсь с тобой
+За всё, что ещё впереди
+Просто потому, что ты Лиза
+Потому что это ты`.split('\n');
+var d=document;
+d.getElementById('reasons').innerHTML=R.map(function(x){return '<li class="rv">'+x+'</li>'}).join('');
+(function(){var s=new Date(2026,9,30),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),m=(t.getFullYear()-2026)*12+t.getMonth()-9;
+function add(k){var x=new Date(2026,9+k,1),last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(30,last));return x}
+if(add(m)>t)m--;d.getElementById('cm').textContent=m;d.getElementById('cd').textContent=Math.round((t-add(m))/864e5);d.getElementById('ct').textContent=Math.round((t-s)/864e5)})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+d.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+var vids=[].slice.call(d.querySelectorAll('video')),cur=null;
+function play(v){vids.forEach(function(o){if(o!==v)o.pause()});cur=v;v.muted=false;var p=v.play();if(p)p.catch(function(){})}
+vids.forEach(function(v){var box=v.closest('.vid');v.onplay=function(){box.classList.add('playing')};v.onpause=v.onended=function(){box.classList.remove('playing')};
+box.onclick=function(){if(v.paused){v.userStop=false;play(v)}else{v.userStop=true;v.pause()}}});
+var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.intersectionRatio>=.6){if(!v.userStop&&!v.ended&&(!cur||cur.paused))play(v)}else if(!v.paused)v.pause()})},{threshold:[0,.6]});
+function heart(x,fast){var h=d.createElement('div');h.className='fl';h.textContent='♥';h.style.left=x+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(fast?3+Math.random()*3:9+Math.random()*8)+'s';d.body.appendChild(h);h.addEventListener('animationend',function(){h.remove()})}
+setInterval(function(){if(!d.hidden)heart(Math.random()*96)},1500);
+d.getElementById('hug').onclick=function(){for(var i=0;i<40;i++)setTimeout(function(){heart(Math.random()*96,true)},i*60)};
+d.getElementById('who').onsubmit=function(e){e.preventDefault();var f=this;
+vids.forEach(function(v){var p=v.play();if(p)p.catch(function(){});v.pause()});
+f.hidden=true;d.getElementById('ok').hidden=false;
+setTimeout(function(){d.getElementById('gate').classList.add('off');d.body.classList.remove('lock');vids.forEach(function(v){var p=v.play();if(p)p.catch(function(){});v.pause()});window.scrollTo(0,0);vids.forEach(function(v){vo.observe(v)})},1800)};
+d.getElementById('env').onclick=function(){d.getElementById('paper').classList.toggle('on')};
+d.querySelectorAll('.pin').forEach(function(p){p.onclick=function(){d.getElementById('pinText').textContent=p.getAttribute('data-t')}});
+(function(){var s=d.getElementById('slider');s.querySelector('input').oninput=function(){s.style.setProperty('--x',this.value+'%')}})();
+(function(){var N=['Ты у меня самая милая','Обнимаю тебя прямо сейчас','Улыбнись, это приказ','Ты не такая, как все','Я по тебе уже скучаю','С тобой тепло даже зимой','Ты моя любимая мысль','Этот день лучше, потому что в нём есть ты','Спокойных тебе снов, принцесса','Купон на бургер с меня','Купон на долгие обнимашки','Купон на прогулку, куда скажешь'],i=0;
+d.getElementById('jar').onclick=function(){var j=this,n=d.getElementById('note');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');n.style.opacity=0;setTimeout(function(){n.textContent=N[i++%N.length];n.style.opacity=1},400)}})();
+d.getElementById('like').onclick=function(){this.textContent=this.textContent==='♡'?'♥':'♡';heart(40+Math.random()*20,true)};
+(function(){var w=['Я тебя люблю','I love you','Te amo','Je t\'aime','Ti amo','Ich liebe dich','Te quiero','사랑해','愛してる','我爱你','Seni seviyorum','Kocham cię','Mahal kita','Σ\'αγαπώ','Eu te amo','Jeg elsker deg'],s=[];for(var i=0;i<230;i++)s.push(w[i%w.length]);d.getElementById('cloud').insertAdjacentHTML('beforeend',s.join(' · '))})();
+(function(){var n=d.getElementById('night');for(var i=0;i<70;i++){var x=d.createElement('i');x.style.left=Math.random()*100+'%';x.style.top=Math.random()*100+'%';x.style.animationDelay=Math.random()*2+'s';n.appendChild(x)}})();
+(function(){var ul=d.getElementById('chat'),M=['Привет! У меня для тебя кое-что есть.','Скажи честно, ты сейчас улыбаешься?','Если нет, пролистай ещё раз ту карту.','Я правда очень тебя люблю.','Спасибо тебе за эти два месяца.','Это только начало ♥'],started=false;
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;o.disconnect();M.forEach(function(m,k){setTimeout(function(){var li=d.createElement('li');li.textContent=m;ul.appendChild(li)},700+k*1300)})}},{threshold:.4}).observe(ul)})();
+</script>
+</body>
+</html>
