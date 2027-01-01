@@ -230,17 +230,6 @@ button{font:600 16px Nunito,sans-serif;background:var(--b);color:#fff;border:0;b
   <div class="cloud" id="cloud"><strong>Я тебя<br>люблю</strong></div>
 </section>
 
-<section class="rv"><div class="night" id="night">В любой из вселенных<br>только ты</div></section>
-
-<section class="rv">
-  <div class="chat"><header>♥ Марат</header><ul id="chat"></ul></div>
-</section>
-
-<section>
-  <h2>17 причин тебя любить</h2><p class="sub">и это я ещё сдерживался</p>
-  <ol class="reasons" id="reasons"></ol>
-</section>
-
 <section class="end rv">
   <div class="big">♥</div>
   <h2 style="margin-bottom:34px">Я тебя люблю сучка</h2>
@@ -248,25 +237,7 @@ button{font:600 16px Nunito,sans-serif;background:var(--b);color:#fff;border:0;b
 </section>
 
 <script>
-var R=`Милая
-Внимательная
-Любимая
-Красивая
-Красивоглазая
-Тёплая
-Крутая
-Артистичная
-Интересная
-Спортивная
-Командная
-Поддерживающая
-Сильная
-Незаменимая
-Улыбчивая
-Кудрявая
-Длинноволосая`.split('\n');
 var d=document;
-d.getElementById('reasons').innerHTML=R.map(function(x){return '<li class="rv">'+x+'</li>'}).join('');
 (function(){var s=new Date(2026,9,30),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),m=(t.getFullYear()-2026)*12+t.getMonth()-9;
 function add(k){var x=new Date(2026,9+k,1),last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(30,last));return x}
 if(add(m)>t)m--;d.getElementById('cm').textContent=m;d.getElementById('cd').textContent=Math.round((t-add(m))/864e5);d.getElementById('ct').textContent=Math.round((t-s)/864e5)})();
@@ -290,9 +261,6 @@ d.getElementById('env').onclick=function(){d.getElementById('paper').classList.t
 d.getElementById('jar').onclick=function(){var j=this,n=d.getElementById('note');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');n.style.opacity=0;setTimeout(function(){n.textContent=N[i++%N.length];n.style.opacity=1},400)}})();
 d.getElementById('like').onclick=function(){this.textContent=this.textContent==='♡'?'♥':'♡';heart(40+Math.random()*20,true)};
 (function(){var w=['Я тебя люблю','I love you','Te amo','Je t\'aime','Ti amo','Ich liebe dich','Te quiero','사랑해','愛してる','我爱你','Seni seviyorum','Kocham cię','Mahal kita','Σ\'αγαπώ','Eu te amo','Jeg elsker deg'],s=[];for(var i=0;i<230;i++)s.push(w[i%w.length]);d.getElementById('cloud').insertAdjacentHTML('beforeend',s.join(' · '))})();
-(function(){var n=d.getElementById('night');for(var i=0;i<70;i++){var x=d.createElement('i');x.style.left=Math.random()*100+'%';x.style.top=Math.random()*100+'%';x.style.animationDelay=Math.random()*2+'s';n.appendChild(x)}})();
-(function(){var ul=d.getElementById('chat'),M=['Привет! У меня для тебя кое-что есть.','Скажи честно, ты сейчас улыбаешься?','Я правда очень тебя люблю.','Спасибо тебе за эти два месяца.','Это только начало ♥'],started=false;
-new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;o.disconnect();M.forEach(function(m,k){setTimeout(function(){var li=d.createElement('li');li.textContent=m;ul.appendChild(li)},700+k*1300)})}},{threshold:.4}).observe(ul)})();
 </script>
 </body>
 </html>
